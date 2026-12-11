@@ -1,0 +1,20 @@
+# Build artifacts & Gradle caches
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Local SDK / IDE / OS files
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing secrets (never commit keystores or passwords)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# Tracked release APK lives under apk/reverso-*.apk; keep unsigned intermediates ignored
+*.apk.idsig

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img" aria-label="Reverso logo">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="108" height="108" rx="24" ry="24" />
+    </clipPath>
+    <radialGradient id="aurora" cx="85%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.32" />
+      <stop offset="55%" stop-color="#083344" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#070B14" stop-opacity="1" />
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect x="0" y="0" width="108" height="108" fill="#0A1120" />
+    <rect x="0" y="0" width="108" height="108" fill="url(#aurora)" />
+    <path d="M54,0 L108,34 L108,108 L54,108 Z" fill="#083344" opacity="0.55" />
+    <!-- Left backwards/mirrored frame outline -->
+    <path d="M47,34 L25,54 L47,74 Z M43,42.5 L31,54 L43,65.5 Z" fill="#64748B" fill-rule="evenodd" />
+    <!-- Center cyan prism axis -->
+    <rect x="52.2" y="25" width="3.6" height="58" rx="1.8" fill="#22D3EE" />
+    <!-- Right unmirrored Play wedge -->
+    <path d="M61,33 L85,54 L61,75 Z" fill="#F8FAFC" />
+    <path d="M61,33 L65.5,37 L65.5,71 L61,75 Z" fill="#38BDF8" />
+  </g>
+  <rect x="1.2" y="1.2" width="105.6" height="105.6" rx="23.2" ry="23.2" fill="none" stroke="#1E3A5F" stroke-width="2" />
+</svg>

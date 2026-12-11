@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Reverso</string>
+    <string name="brand_tagline">Flip backwards videos the right way round in TikTok, YouTube, Reels &amp; Facebook.</string>
+    <string name="offline_badge">100% Offline</string>
+    <string name="guide_button">\? Guide</string>
+
+    <string name="qs_tile_label">Reverso</string>
+    <string name="qs_tile_sub_active">Active</string>
+    <string name="qs_tile_sub_original">Original</string>
+    <string name="qs_tile_sub_switch">Switch app</string>
+    <string name="qs_tile_sub_start">Tap to start</string>
+
+    <string name="accessibility_service_label">Reverso</string>
+    <string name="accessibility_service_description">Displays a trusted unmirrored video overlay over your chosen video app so taps and vertical feed swipes pass straight through. Reverso cannot read screen text, keystrokes, or personal data, and works 100% offline with zero network permissions.</string>
+
+    <!-- Interactive preview -->
+    <string name="demo_backwards_badge">BACKWARDS UPLOAD</string>
+    <string name="demo_fixed_badge">✓ REVERSO FIXED</string>
+    <string name="demo_live_caption">LIVE</string>
+    <string name="demo_tap_compare">Tap preview to compare</string>
+
+    <!-- Setup card -->
+    <string name="setup_title">Step 1 of 2 • Touch-Through Layer</string>
+    <string name="setup_body">Android requires a trusted overlay layer so your taps and vertical feed swipes pass straight through the unmirrored video.</string>
+    <string name="setup_privacy_heading">Privacy Promise (OS-Enforced)</string>
+    <string name="setup_privacy_zero_read">🔒 Zero Screen Reading — Window content access is disabled by the OS.</string>
+    <string name="setup_privacy_offline">📵 100% Offline — Requests zero Internet permissions; nothing leaves your phone.</string>
+    <string name="setup_steps_breadcrumb">1. Tap Enable below  →  2. Tap \"Reverso\"  →  3. Turn \"Use Reverso\" ON</string>
+    <string name="setup_shortcut_tip">Optional: Leave \"Reverso shortcut\" OFF to use Reverso\'s single [⇄ / ⋯] capsule, or turn it ON to use Android\'s edge shortcut.</string>
+    <string name="setup_cta_enable">Enable Touch-Through Layer</string>
+    <string name="setup_cta_fallback">Use basic overlay fallback (without touch-through)</string>
+
+    <!-- Ready hero card -->
+    <string name="hero_title">Ready to Unmirror</string>
+    <string name="hero_cta_launch">▶ Unmirror a Video App</string>
+    <string name="hero_single_app_pill">✓ Keep \"A single app\" selected in Android\'s prompt</string>
+    <string name="hero_single_app_note">Isolates just your chosen video app so your notifications stay private and no mirror loop occurs.</string>
+
+    <!-- Active session card -->
+    <string name="session_card_title">Live Unmirroring Session</string>
+    <string name="session_status_active">● Unmirroring Active</string>
+    <string name="session_status_paused">● Paused — Showing Original</string>
+    <string name="session_status_standby">● Standby — Return to video app or switch</string>
+    <string name="session_btn_pause">Pause (Show Original)</string>
+    <string name="session_btn_resume">Resume Unmirroring</string>
+    <string name="session_btn_switch">Switch App</string>
+    <string name="session_btn_end">End Session</string>
+
+    <!-- Framing presets -->
+    <string name="framing_title">Where Is the Video?</string>
+    <string name="framing_subtitle">Pick a framing preset or switch anytime from the ⋯ menu.</string>
+    <string name="framing_full_title">Full Screen</string>
+    <string name="framing_full_sub">TikTok, Reels, Shorts &amp; fullscreen landscape</string>
+    <string name="framing_169_title">Top 16:9 Player</string>
+    <string name="framing_169_sub">YouTube portrait — keeps title &amp; comments readable</string>
+    <string name="framing_band_title">Feed Window</string>
+    <string name="framing_band_sub">Facebook, Instagram &amp; web feeds — drag or snap 16:9 / 4:5 / 1:1</string>
+    <string name="framing_reset_band">Reset Feed Window</string>
+    <string name="framing_reset_toast">Feed window reset to default.</string>
+
+    <!-- On-screen controls legend & settings footer -->
+    <string name="controls_title">On-Screen Controls &amp; Quick Access</string>
+    <string name="controls_tap_flip_key">⇄ Tap</string>
+    <string name="controls_tap_flip_desc">Toggle unmirroring ON or OFF instantly</string>
+    <string name="controls_menu_key">⋯ Tap / Hold ⇄</string>
+    <string name="controls_menu_desc">Change framing, resize feed window, or switch apps</string>
+    <string name="controls_qs_key">Quick Settings</string>
+    <string name="controls_qs_desc">Pin the Reverso tile in Android Quick Settings for 1-tap launch anywhere</string>
+    <string name="status_a11y_active">✓ Touch-Through Layer Active</string>
+    <string name="status_fallback_active">⚠ Basic Overlay Fallback Active</string>
+    <string name="status_shortcut_tip">Optional: Turn off \"Reverso shortcut\" (keeping \"Use Reverso\" ON) in Accessibility Settings if you want Reverso\'s [⇄ / ⋯] capsule to stay in one spot even when paused.</string>
+    <string name="status_idle_tab_label">Show subtle ⇄ edge tab when idle</string>
+    <string name="status_no_shortcut_tip">Use the [⇄ / ⋯] capsule during playback, or pin the Reverso Quick Settings tile.</string>
+    <string name="status_fallback_tip">Basic overlay fallback is active; enable Touch-Through Layer for full swipe pass-through over opaque video.</string>
+    <string name="btn_settings">Settings</string>
+
+    <!-- Guide / FAQ modal -->
+    <string name="guide_modal_title">How Reverso Works</string>
+    <string name="guide_quickstart_heading">3-Step Quick Start</string>
+    <string name="guide_quickstart_body">1. Enable Reverso in Accessibility once so taps and vertical scrolls pass straight through the unmirrored video.\n\n2. Tap \"Unmirror a Video App\", keep \"A single app\" selected in Android\'s prompt, and pick your app.\n\n3. Tap ⇄ on the edge capsule anytime to toggle original vs. unmirrored in 1 tap, or tap ⋯ to adjust framing.</string>
+    <string name="guide_apps_heading">Tips by App</string>
+    <string name="guide_apps_body">• TikTok / Reels / Shorts: Use Full Screen. Long-press a video and choose \"Clear display\" if you want to hide overlaid UI icons.\n\n• YouTube (Portrait): Use Top 16:9 Player so video titles, descriptions, and comments below remain unflipped.\n\n• Facebook / Instagram / Web Feeds: Use Feed Window, then tap ✎ to drag handles or snap 16:9, 4:5, or 1:1.</string>
+    <string name="guide_faq_heading">FAQ &amp; Privacy</string>
+    <string name="guide_faq_body">• Switching apps: Open another video app and tap the Reverso Quick Settings tile or shortcut—Reverso prompts to switch capture to the new app.\n\n• Protected streaming apps: Paid DRM streams (Netflix, Prime Video) block screen capture at the OS level and appear black.\n\n• Privacy: Reverso has zero Internet permissions and OS-disabled window reading (canRetrieveWindowContent=false). Everything stays 100% on-device.</string>
+    <string name="guide_close">Got It</string>
+
+    <!-- Overlay & service strings -->
+    <string name="overlay_menu_header">Reverso</string>
+    <string name="overlay_unmirror_on">⇄ Unmirror ON</string>
+    <string name="overlay_original_view">⇄ Original View</string>
+    <string name="overlay_framing_header">FRAMING</string>
+    <string name="overlay_mode_full">Full Screen</string>
+    <string name="overlay_mode_169">Top 16:9 (YouTube)</string>
+    <string name="overlay_mode_band">Feed Window</string>
+    <string name="overlay_switch_app">Switch App</string>
+    <string name="overlay_stop">✕ Stop</string>
+    <string name="adjuster_instruction">Drag handles or center box to frame video</string>
+    <string name="adjuster_preset_169">16:9</string>
+    <string name="adjuster_preset_45">4:5</string>
+    <string name="adjuster_preset_11">1:1</string>
+    <string name="adjuster_reset">Reset</string>
+    <string name="adjuster_done">✓ Done</string>
+    <string name="adjuster_top_handle">▲ Top</string>
+    <string name="adjuster_bottom_handle">▼ Bottom</string>
+
+    <!-- Service & notifications -->
+    <string name="notif_channel_name">Reverso Active Session</string>
+    <string name="notif_channel_desc">Quick controls while unmirroring a video app</string>
+    <string name="notif_title_active">Reverso • Unmirroring Active</string>
+    <string name="notif_title_paused">Reverso • Original View</string>
+    <string name="notif_text">Tap ⇄ on screen or use the controls below.</string>
+    <string name="notif_action_pause">Pause</string>
+    <string name="notif_action_resume">Resume</string>
+    <string name="notif_action_switch">Switch App</string>
+    <string name="notif_action_stop">Stop</string>
+
+    <!-- Permission prompt -->
+    <string name="toast_enable_overlay_first">Please enable Reverso Touch-Through (or basic overlay) first.</string>
+    <string name="toast_projection_unavailable">Screen capture service unavailable on this device.</string>
+</resources>
