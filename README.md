@@ -9,6 +9,7 @@
 [![Android 14+](https://img.shields.io/badge/Android-14%2B%20(API%2034%2B)-22D3EE?style=flat-square&logo=android&logoColor=070B14)](https://developer.android.com/about/versions/14)
 [![Offline](https://img.shields.io/badge/Privacy-100%25%20Offline-10B981?style=flat-square)](#privacy-by-architecture)
 [![No Root](https://img.shields.io/badge/Root-Not%20Required-0891B2?style=flat-square)](#how-it-works)
+[![License: MIT](https://img.shields.io/badge/License-MIT-94A3B8?style=flat-square)](LICENSE)
 [![Release APK](https://img.shields.io/badge/Download-v1.0.0%20APK-38BDF8?style=flat-square)](https://github.com/hbattat/reverso/releases/latest)
 
 </div>
