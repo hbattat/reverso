@@ -17,6 +17,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowLooper
+import org.robolectric.shadows.ShadowSettings
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -31,6 +32,7 @@ class MainActivityRobolectricTest {
     @Before
     @After
     fun cleanEnvironment() {
+        ShadowSettings.setCanDrawOverlays(false)
         appContext = ApplicationProvider.getApplicationContext()
         Settings.Secure.putString(
             appContext.contentResolver,
@@ -197,6 +199,30 @@ class MainActivityRobolectricTest {
         closeBtn.performClick()
         ShadowLooper.idleMainLooper()
         assertFalse(dialog.isShowing)
+    }
+
+    @Test
+    fun basicOverlayFallbackWithoutAccessibilityShowsTopUpgradeBanner() {
+        ShadowSettings.setCanDrawOverlays(true)
+
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+        ShadowLooper.idleMainLooper()
+
+        val root = activity.window.decorView
+        assertTrue(findViewWithText(root, R.string.fallback_banner_title)?.isShown == true)
+        assertTrue(findViewWithText(root, R.string.hero_title)?.isShown == true)
+        assertFalse(findViewWithText(root, R.string.setup_title)?.isShown == true)
+
+        Settings.Secure.putString(
+            appContext.contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+            "com.antigravity.flipvideo/.FlipAccessibilityService"
+        )
+        controller.pause().resume()
+        ShadowLooper.idleMainLooper()
+
+        assertFalse(findViewWithText(root, R.string.fallback_banner_title)?.isShown == true)
     }
 
     private fun findViewWithText(root: View, stringResId: Int): View? {

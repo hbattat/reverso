@@ -10,7 +10,7 @@
 [![Offline](https://img.shields.io/badge/Privacy-100%25%20Offline-10B981?style=flat-square)](#privacy-by-architecture)
 [![No Root](https://img.shields.io/badge/Root-Not%20Required-0891B2?style=flat-square)](#how-it-works)
 [![License: MIT](https://img.shields.io/badge/License-MIT-94A3B8?style=flat-square)](LICENSE)
-[![Release APK](https://img.shields.io/badge/Download-v1.0.0%20APK-38BDF8?style=flat-square)](https://github.com/hbattat/reverso/releases/latest)
+[![Release APK](https://img.shields.io/badge/Download-v1.0.1%20APK-38BDF8?style=flat-square)](https://github.com/hbattat/reverso/releases/latest)
 
 </div>
 
@@ -46,10 +46,10 @@
 
 ## Install & Quick Start
 
-> **[Download Signed APK (`v1.0.0`)](apk/reverso-v1.0.0.apk)** · **[GitHub Releases](https://github.com/hbattat/reverso/releases/latest)**
+> **[Download Signed APK (`v1.0.1`)](apk/reverso-v1.0.1.apk)** · **[GitHub Releases](https://github.com/hbattat/reverso/releases/latest)**
 
 ```bash
-adb install -r apk/reverso-v1.0.0.apk
+adb install -r apk/reverso-v1.0.1.apk
 ```
 
 1. **Enable the touch-through layer once:** Open **Reverso** → **Enable Touch-Through Layer** → turn **Use Reverso** ON in Android Accessibility Settings. *(Android's edge shortcut is optional—leave it off if you only want Reverso's compact `[ ⇄ / ⋯ ]` capsule.)*

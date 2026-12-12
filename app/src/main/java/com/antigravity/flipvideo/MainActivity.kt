@@ -40,6 +40,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var cropPreferences: CropPreferences
 
     // Top-priority adaptive cards (never duplicated)
+    private lateinit var fallbackUpgradeCard: LinearLayout
     private lateinit var liveSessionCard: LinearLayout
     private lateinit var sessionStatusBadge: TextView
     private lateinit var toggleFlipBtn: TextView
@@ -200,6 +201,25 @@ class MainActivity : AppCompatActivity() {
             }
         )
 
+        // Upgrade Banner — shown when basic fallback is granted but Accessibility Touch-Through is OFF
+        fallbackUpgradeCard = createCard(strokeColor = COLOR_AMBER)
+        fallbackUpgradeCard.addView(
+            sectionTitle(getString(R.string.fallback_banner_title)).apply {
+                setTextColor(COLOR_AMBER_TEXT)
+            }
+        )
+        fallbackUpgradeCard.addView(
+            bodyText(getString(R.string.fallback_banner_body), COLOR_TEXT_PRIMARY, 12.5f),
+            verticalMargin(top = 0, bottom = 8)
+        )
+        fallbackUpgradeCard.addView(
+            bodyText(getString(R.string.restricted_settings_tip), COLOR_TEXT_SECONDARY, 12f),
+            verticalMargin(top = 0, bottom = 12)
+        )
+        fallbackUpgradeCard.addView(createAccessibilityActionRow())
+        fallbackUpgradeCard.visibility = View.GONE
+        root.addView(fallbackUpgradeCard, verticalMargin(top = 0, bottom = 14))
+
         // Card A — Live Unmirroring Session (top when active)
         liveSessionCard = createCard(strokeColor = COLOR_EMERALD)
         liveSessionCard.addView(sectionTitle(getString(R.string.session_card_title)))
@@ -339,18 +359,13 @@ class MainActivity : AppCompatActivity() {
         )
         setupRequiredCard.addView(
             bodyText(getString(R.string.setup_shortcut_tip), COLOR_TEXT_SECONDARY, 12f),
-            verticalMargin(top = 0, bottom = 12)
+            verticalMargin(top = 0, bottom = 6)
         )
         setupRequiredCard.addView(
-            primaryButton(
-                label = getString(R.string.setup_cta_enable),
-                fillColor = COLOR_BRAND,
-                strokeColor = COLOR_BRAND_HIGHLIGHT
-            ) {
-                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-            },
-            verticalMargin(top = 0, bottom = 8)
+            bodyText(getString(R.string.restricted_settings_tip), COLOR_TEXT_SECONDARY, 12f),
+            verticalMargin(top = 0, bottom = 12)
         )
+        setupRequiredCard.addView(createAccessibilityActionRow(), verticalMargin(top = 0, bottom = 8))
         setupRequiredCard.addView(
             secondaryButton(getString(R.string.setup_cta_fallback)) {
                 startActivity(
@@ -708,6 +723,46 @@ class MainActivity : AppCompatActivity() {
         parent.addView(box, verticalMargin(top = 0, bottom = 10))
     }
 
+    private fun createAccessibilityActionRow(): LinearLayout {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val enableBtn = primaryButton(
+            label = getString(R.string.setup_cta_enable),
+            fillColor = COLOR_BRAND,
+            strokeColor = COLOR_BRAND_HIGHLIGHT
+        ) {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
+        val appInfoBtn = secondaryButton(getString(R.string.btn_app_info)) {
+            openAppInfoSettings()
+        }
+        row.addView(
+            enableBtn,
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginEnd = dp(8)
+            }
+        )
+        row.addView(
+            appInfoBtn,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        )
+        return row
+    }
+
+    private fun openAppInfoSettings() {
+        startActivity(
+            Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.parse("package:$packageName")
+            )
+        )
+    }
+
     private fun selectCropMode(mode: CropMode) {
         cropPreferences.cropMode = mode
         OverlaySessionState.setCropMode(mode)
@@ -724,6 +779,8 @@ class MainActivity : AppCompatActivity() {
         val hasOverlayHost = a11yEnabled || canDrawOverlays
         val sessionActive = OverlaySessionState.isSessionActive
 
+        fallbackUpgradeCard.visibility =
+            if (!a11yEnabled && canDrawOverlays) View.VISIBLE else View.GONE
         liveSessionCard.visibility = if (sessionActive) View.VISIBLE else View.GONE
         startHeroCard.visibility = if (!sessionActive && hasOverlayHost) View.VISIBLE else View.GONE
         setupRequiredCard.visibility = if (!hasOverlayHost) View.VISIBLE else View.GONE

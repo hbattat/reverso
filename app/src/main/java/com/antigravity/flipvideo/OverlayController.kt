@@ -138,6 +138,10 @@ class OverlayController private constructor(
     }
 
     fun syncOverlays() {
+        if (!OverlaySessionState.isSessionActive) {
+            capturedWidth = 0
+            capturedHeight = 0
+        }
         val hasSystemShortcut = FlipAccessibilityService.hasSystemAccessibilityShortcut(appContext)
         val canShowIdleTab = OverlayVisibilityDecider.shouldShowIdleEdgeTab(
             isSessionActive = OverlaySessionState.isSessionActive,
@@ -349,15 +353,25 @@ class OverlayController private constructor(
     private fun attachMirrorWindow(host: OverlayHost) {
         val snapshot = getDisplayMetrics(host.windowManager)
         val band = computeCurrentBand(snapshot)
+        val windowConfig = computeMirrorWindowConfig(host.windowType)
 
         val container = FrameLayout(host.context).apply {
+            setBackgroundColor(Color.BLACK)
+            alpha = 1.0f
             clipChildren = true
             clipToPadding = true
+            if (!windowConfig.isTouchPassthrough) {
+                setOnClickListener {
+                    if (isMenuOpen) closeMenu() else openMenuTemporarily()
+                }
+            }
         }
 
         val textureView = TextureView(host.context).apply {
             layoutParams = FrameLayout.LayoutParams(snapshot.width, snapshot.height)
             translationY = -band.topPx.toFloat()
+            isOpaque = false
+            alpha = 1.0f
         }
         container.addView(textureView)
 
@@ -424,15 +438,11 @@ class OverlayController private constructor(
             0,
             band.topPx,
             host.windowType,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-                WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
-            PixelFormat.TRANSLUCENT
+            windowConfig.flags,
+            windowConfig.pixelFormat
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            alpha = 1.0f
+            alpha = windowConfig.alpha
             layoutInDisplayCutoutMode =
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             fitInsetsTypes = 0
@@ -447,7 +457,7 @@ class OverlayController private constructor(
         try {
             Log.i(
                 TAG,
-                "Attaching mirror overlay windowType=${host.windowType} band=${band.topPx}..${band.bottomPx} size=${snapshot.width}x${snapshot.height}"
+                "Attaching mirror overlay windowType=${host.windowType} format=${params.format} touchPassthrough=${windowConfig.isTouchPassthrough} band=${band.topPx}..${band.bottomPx} size=${snapshot.width}x${snapshot.height}"
             )
             host.windowManager.addView(container, params)
             applyTransform()
@@ -472,6 +482,8 @@ class OverlayController private constructor(
         params.height = band.heightPx
         params.x = 0
         params.y = band.topPx
+        params.format = PixelFormat.OPAQUE
+        params.alpha = 1.0f
 
         val texParams = textureView.layoutParams
         if (texParams.width != snapshot.width || texParams.height != snapshot.height) {
@@ -1626,6 +1638,13 @@ class OverlayController private constructor(
         }
     }
 
+    internal data class MirrorWindowConfig(
+        val flags: Int,
+        val pixelFormat: Int,
+        val alpha: Float,
+        val isTouchPassthrough: Boolean
+    )
+
     companion object {
         private const val TAG = "FlipVideo"
         private const val MENU_INITIAL_AUTO_HIDE_MS = 3500L
@@ -1635,6 +1654,26 @@ class OverlayController private constructor(
         @SuppressLint("StaticFieldLeak")
         @Volatile
         private var instance: OverlayController? = null
+
+        internal fun computeMirrorWindowConfig(windowType: Int): MirrorWindowConfig {
+            val isTrustedAccessibilityOverlay =
+                windowType == WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+            val baseFlags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED
+            val flags = if (isTrustedAccessibilityOverlay) {
+                baseFlags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+            } else {
+                baseFlags
+            }
+            return MirrorWindowConfig(
+                flags = flags,
+                pixelFormat = PixelFormat.OPAQUE,
+                alpha = 1.0f,
+                isTouchPassthrough = isTrustedAccessibilityOverlay
+            )
+        }
 
         fun getOrCreate(context: Context): OverlayController {
             return instance ?: synchronized(this) {

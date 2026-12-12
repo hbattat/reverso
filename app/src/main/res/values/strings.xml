@@ -73,6 +73,10 @@
     <string name="status_idle_tab_label">Show subtle ⇄ edge tab when idle</string>
     <string name="status_no_shortcut_tip">Use the [⇄ / ⋯] capsule during playback, or pin the Reverso Quick Settings tile.</string>
     <string name="status_fallback_tip">Basic overlay fallback is active; enable Touch-Through Layer for full swipe pass-through over opaque video.</string>
+    <string name="fallback_banner_title">⚠ Touch-Through Layer Is Off</string>
+    <string name="fallback_banner_body">Basic overlay fallback is active (100% opaque, without touch-through). Turn \"Use Reverso\" ON in Accessibility so taps and vertical feed scrolling pass straight through.</string>
+    <string name="restricted_settings_tip">Tip: If Android shows \"Restricted setting\" in Accessibility, tap App Info → ⋮ (top-right) → Allow restricted settings.</string>
+    <string name="btn_app_info">App Info</string>
     <string name="btn_settings">Settings</string>
 
     <!-- Guide / FAQ modal -->

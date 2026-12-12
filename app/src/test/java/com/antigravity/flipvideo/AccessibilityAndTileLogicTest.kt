@@ -1,11 +1,18 @@
 package com.antigravity.flipvideo
 
+import android.graphics.PixelFormat
 import android.service.quicksettings.Tile
-import kotlin.test.Test
+import android.view.WindowManager
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class AccessibilityAndTileLogicTest {
 
     private val fullComponent = "com.antigravity.flipvideo/com.antigravity.flipvideo.FlipAccessibilityService"
@@ -100,5 +107,26 @@ class AccessibilityAndTileLogicTest {
         )
         assertEquals(Tile.STATE_ACTIVE, active.tileState)
         assertEquals(R.string.qs_tile_sub_active, active.subtitleResId)
+    }
+
+    @Test
+    fun mirrorWindowConfigUsesOpaqueFormatAndScopesNotTouchableToTrustedAccessibilityOverlay() {
+        val trustedConfig = OverlayController.computeMirrorWindowConfig(
+            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+        )
+        assertEquals(PixelFormat.OPAQUE, trustedConfig.pixelFormat)
+        assertFalse(PixelFormat.formatHasAlpha(trustedConfig.pixelFormat))
+        assertEquals(1.0f, trustedConfig.alpha)
+        assertTrue(trustedConfig.isTouchPassthrough)
+        assertTrue((trustedConfig.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE) != 0)
+
+        val fallbackConfig = OverlayController.computeMirrorWindowConfig(
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        )
+        assertEquals(PixelFormat.OPAQUE, fallbackConfig.pixelFormat)
+        assertFalse(PixelFormat.formatHasAlpha(fallbackConfig.pixelFormat))
+        assertEquals(1.0f, fallbackConfig.alpha)
+        assertFalse(fallbackConfig.isTouchPassthrough)
+        assertEquals(0, fallbackConfig.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
     }
 }
